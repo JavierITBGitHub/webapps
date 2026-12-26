@@ -57,7 +57,18 @@
         #020b17;
       color: #e2e8f0;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    button,
+    a,
+    select {
+      touch-action: manipulation;
     }
 
     .glass-card {
@@ -106,67 +117,67 @@
     <circle cx="164" cy="76" r="46" stroke="#0b4ee6" stroke-width="18" />
     <circle cx="164" cy="76" r="11" fill="#0b4ee6" />
     <!-- Center nose/lens ring -->
-    <circle cx="120" cy="124" r="42" fill="#020b17" stroke="#0b4ee6" stroke-width="18" />
+    <circle cx="120" cy="124" r="42" fill="none" stroke="#0b4ee6" stroke-width="18" />
     <!-- Lower smile arc -->
     <path d="M74 163C84 192 156 192 166 163" stroke="#0b4ee6" stroke-width="18" stroke-linecap="butt" />
   </svg>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-blue-500/20 bg-navy-950/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-      <button id="brand-home-btn" class="flex items-center gap-3 rounded-xl p-1 text-left transition hover:bg-blue-950/50 focus:outline-none">
-        <span id="header-logo" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900/90 border border-blue-500/30"></span>
-        <div>
-          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white" data-i18n="appTitle">Joc de l'Impostor</div>
+  <header class="sticky top-0 z-40 border-b border-blue-500/20 bg-navy-950/85 backdrop-blur-md pt-[env(safe-area-inset-top)]">
+    <div class="mx-auto flex max-w-5xl flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 sm:py-3">
+      <button id="brand-home-btn" class="flex items-center gap-2.5 sm:gap-3 rounded-xl p-1 text-left transition hover:bg-blue-950/50 focus:outline-none min-w-0">
+        <span id="header-logo" class="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900/90 border border-blue-500/30"></span>
+        <div class="truncate">
+          <div class="text-sm sm:text-lg font-extrabold tracking-tight text-white truncate" data-i18n="appTitle">Joc de l'Impostor</div>
           <div class="text-[11px] text-blue-300/80 hidden sm:block" data-i18n="appSubtitle">Deducció social · 1 mòbil o multijugador</div>
         </div>
       </button>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <!-- Navigation Tabs -->
-        <nav class="flex rounded-xl bg-navy-900 p-1 border border-blue-500/20">
-          <button data-view="setup" class="nav-tab rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition bg-electric-600 text-white" data-i18n="navPlay">Jugar</button>
-          <button data-view="instructions" class="nav-tab rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white" data-i18n="navRules">Instruccions</button>
+        <nav class="flex rounded-xl bg-navy-900 p-0.5 sm:p-1 border border-blue-500/20">
+          <button data-view="setup" class="nav-tab rounded-lg px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold transition bg-electric-600 text-white" data-i18n="navPlay">Jugar</button>
+          <button data-view="instructions" class="nav-tab rounded-lg px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white" data-i18n="navRules">Instruccions</button>
         </nav>
 
         <!-- Language Selector -->
-        <div class="flex rounded-xl bg-navy-900 p-1 border border-blue-500/20" role="group" aria-label="Idioma">
-          <button data-lang="ca" class="lang-btn rounded-lg px-2 py-1 text-xs font-bold transition bg-blue-600 text-white">CA</button>
-          <button data-lang="es" class="lang-btn rounded-lg px-2 py-1 text-xs font-bold transition text-slate-300 hover:text-white">ES</button>
-          <button data-lang="en" class="lang-btn rounded-lg px-2 py-1 text-xs font-bold transition text-slate-300 hover:text-white">EN</button>
+        <div class="flex rounded-xl bg-navy-900 p-0.5 sm:p-1 border border-blue-500/20" role="group" aria-label="Idioma">
+          <button data-lang="ca" class="lang-btn rounded-lg px-2 py-1 text-[11px] sm:text-xs font-bold transition bg-blue-600 text-white">CA</button>
+          <button data-lang="es" class="lang-btn rounded-lg px-2 py-1 text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white">ES</button>
+          <button data-lang="en" class="lang-btn rounded-lg px-2 py-1 text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white">EN</button>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Toast / Status Banner -->
-  <div id="toast-container" class="pointer-events-none fixed bottom-20 left-1/2 z-50 flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2"></div>
+  <div id="toast-container" class="pointer-events-none fixed bottom-4 sm:bottom-20 left-1/2 z-50 flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2 pb-[env(safe-area-inset-bottom)]"></div>
 
   <!-- Main Content -->
-  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-8">
+  <main class="mx-auto w-full max-w-5xl flex-1 px-3 sm:px-4 py-4 sm:py-8">
 
     <!-- ==================== VIEW: SETUP ==================== -->
-    <section id="view-setup" class="space-y-6">
+    <section id="view-setup" class="space-y-4 sm:space-y-6">
       <!-- Hero Card -->
-      <div class="glass-card rounded-3xl p-6 sm:p-8">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6">
           <div class="space-y-2 max-w-2xl">
-            <div class="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
+            <div class="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-[11px] sm:text-xs font-semibold text-blue-300">
               <span class="h-2 w-2 rounded-full bg-blue-400 animate-pulse-soft"></span>
               <span id="word-pool-badge">Base de dades carregant...</span>
             </div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="heroTitle">
+            <h1 class="text-xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="heroTitle">
               Descobreix qui menteix abans que s'acabi el temps
             </h1>
-            <p class="text-sm sm:text-base text-slate-300" data-i18n="heroDesc">
+            <p class="text-xs sm:text-base text-slate-300" data-i18n="heroDesc">
               Tots reben la mateixa paraula secreta excepte l'impostor. Dóna pistes sense fer-te evident i vota amb el teu grup.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="fetch-online-btn" class="rounded-xl border border-blue-400/30 bg-navy-800/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-blue-200 transition hover:bg-navy-700">
+          <div class="flex flex-col sm:flex-row flex-wrap gap-2 w-full md:w-auto">
+            <button id="fetch-online-btn" class="w-full sm:w-auto rounded-xl border border-blue-400/30 bg-navy-800/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-blue-200 transition hover:bg-navy-700">
               <span data-i18n="fetchWordsBtn">Cercar paraules noves</span>
             </button>
-            <button id="reset-used-btn" class="rounded-xl border border-slate-600/40 bg-navy-900/80 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 transition hover:bg-navy-800">
+            <button id="reset-used-btn" class="w-full sm:w-auto rounded-xl border border-slate-600/40 bg-navy-900/80 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 transition hover:bg-navy-800">
               <span data-i18n="resetHistoryBtn">Reiniciar historial</span>
             </button>
           </div>
@@ -174,43 +185,43 @@
       </div>
 
       <!-- Mode & Configuration Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         <!-- Left 2 cols: Mode, Impostors, Category -->
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-4 sm:space-y-6">
           <!-- Mode Selector -->
-          <div class="glass-card rounded-3xl p-6 space-y-4">
-            <h2 class="text-lg font-bold text-white" data-i18n="modeTitle">1. Mode de joc</h2>
+          <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
+            <h2 class="text-base sm:text-lg font-bold text-white" data-i18n="modeTitle">1. Mode de joc</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-mode="single" class="mode-card rounded-2xl border-2 border-blue-500 bg-blue-600/15 p-4 text-left transition">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-base font-bold text-white" data-i18n="modeSingleTitle">1 mòbil (Passa i juga)</span>
-                  <span class="rounded-lg bg-blue-500/20 px-2 py-0.5 text-xs font-semibold text-blue-200">Local</span>
+              <button type="button" data-mode="single" class="mode-card rounded-2xl border-2 border-blue-500 bg-blue-600/15 p-3.5 sm:p-4 text-left transition">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-sm sm:text-base font-bold text-white" data-i18n="modeSingleTitle">1 mòbil (Passa i juga)</span>
+                  <span class="rounded-lg bg-blue-500/20 px-2 py-0.5 text-[11px] sm:text-xs font-semibold text-blue-200 shrink-0">Local</span>
                 </div>
                 <p class="text-xs text-slate-300" data-i18n="modeSingleDesc">Cada jugador mira el seu rol en privat i passa el dispositiu.</p>
               </button>
 
-              <button type="button" data-mode="multi" class="mode-card rounded-2xl border border-blue-500/25 bg-navy-900/70 p-4 text-left transition hover:border-blue-400/60">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-base font-bold text-white" data-i18n="modeMultiTitle">Cada jugador amb el seu mòbil</span>
-                  <span class="rounded-lg bg-indigo-500/20 px-2 py-0.5 text-xs font-semibold text-indigo-200">Sala</span>
+              <button type="button" data-mode="multi" class="mode-card rounded-2xl border border-blue-500/25 bg-navy-900/70 p-3.5 sm:p-4 text-left transition hover:border-blue-400/60">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-sm sm:text-base font-bold text-white" data-i18n="modeMultiTitle">Cada jugador amb el seu mòbil</span>
+                  <span class="rounded-lg bg-indigo-500/20 px-2 py-0.5 text-[11px] sm:text-xs font-semibold text-indigo-200 shrink-0">Sala</span>
                 </div>
                 <p class="text-xs text-slate-300" data-i18n="modeMultiDesc">Crea una sala amb codi/enllaç compartible o prova múltiples pestanyes.</p>
               </button>
             </div>
 
             <!-- Multi-device Room Panel (shown when mode === 'multi') -->
-            <div id="multi-room-panel" class="hidden rounded-2xl border border-blue-500/30 bg-navy-950/70 p-4 space-y-4">
+            <div id="multi-room-panel" class="hidden rounded-2xl border border-blue-500/30 bg-navy-950/70 p-3.5 sm:p-4 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div class="text-xs uppercase tracking-wider text-blue-300 font-semibold" data-i18n="roomCodeLabel">Codi de sala</div>
-                  <div class="flex items-center gap-2 mt-1">
-                    <code id="room-code-display" class="rounded-lg bg-navy-900 px-3 py-1.5 text-lg font-mono font-extrabold text-white border border-blue-500/30">IMP-4821</code>
+                  <div class="flex flex-wrap items-center gap-2 mt-1">
+                    <code id="room-code-display" class="rounded-lg bg-navy-900 px-3 py-1.5 text-base sm:text-lg font-mono font-extrabold text-white border border-blue-500/30">IMP-4821</code>
                     <button id="copy-room-link-btn" class="rounded-lg bg-blue-600/25 border border-blue-400/40 px-3 py-1.5 text-xs font-semibold text-blue-200 hover:bg-blue-600/40" data-i18n="copyLinkBtn">Copiar enllaç</button>
                   </div>
                 </div>
                 <div class="flex items-center gap-2">
-                  <input id="join-code-input" type="text" maxlength="10" placeholder="IMP-1234" class="w-32 rounded-xl border border-blue-500/30 bg-navy-900 px-3 py-2 text-sm font-mono uppercase text-white focus:border-blue-400 focus:outline-none" />
-                  <button id="join-room-btn" class="rounded-xl bg-navy-800 border border-blue-400/40 px-3 py-2 text-xs font-semibold text-white hover:bg-navy-700" data-i18n="joinRoomBtn">Unir-se</button>
+                  <input id="join-code-input" type="text" maxlength="10" placeholder="IMP-1234" class="flex-1 sm:w-32 rounded-xl border border-blue-500/30 bg-navy-900 px-3 py-2 text-base sm:text-sm font-mono uppercase text-white focus:border-blue-400 focus:outline-none" />
+                  <button id="join-room-btn" class="rounded-xl bg-navy-800 border border-blue-400/40 px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-700 shrink-0" data-i18n="joinRoomBtn">Unir-se</button>
                 </div>
               </div>
 
@@ -242,7 +253,7 @@
               <!-- Category -->
               <div class="space-y-2.5">
                 <label for="category-select" class="block text-sm font-bold text-white" data-i18n="categoryLabel">3. Categoria</label>
-                <select id="category-select" class="w-full rounded-xl border border-blue-500/30 bg-navy-900 px-3.5 py-2.5 text-sm font-semibold text-white focus:border-blue-400 focus:outline-none">
+                <select id="category-select" class="w-full rounded-xl border border-blue-500/30 bg-navy-900 px-3.5 py-2.5 text-base sm:text-sm font-semibold text-white focus:border-blue-400 focus:outline-none">
                   <option value="all">Totes les categories</option>
                   <option value="animals">Animals</option>
                   <option value="food">Menjar</option>
@@ -269,12 +280,15 @@
         </div>
 
         <!-- Right col: Players List -->
-        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+        <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-lg font-bold text-white" data-i18n="playersTitle">Jugadors (<span id="player-count">4</span>)</h2>
-              <button id="add-player-btn" type="button" class="rounded-xl bg-blue-600/20 border border-blue-400/40 px-3 py-1.5 text-xs font-bold text-blue-200 hover:bg-blue-600/35" data-i18n="addPlayer">+ Afegir</button>
+              <h2 class="text-base sm:text-lg font-bold text-white" data-i18n="playersTitle">Jugadors (<span id="player-count">4</span>)</h2>
+              <button id="add-player-btn" type="button" class="rounded-xl bg-blue-600/20 border border-blue-400/40 px-3 py-2 text-xs font-bold text-blue-200 hover:bg-blue-600/35" data-i18n="addPlayer">+ Afegir</button>
             </div>
+
+            <div id="players-list" class="space-y-2 max-h-64 sm:max-h-80 overflow-y-auto pr-1"></div>
+          </div>
 
             <div id="players-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
           </div>
@@ -322,10 +336,10 @@
 
         <!-- Action Buttons -->
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
-          <button id="toggle-secret-btn" type="button" class="btn-electric flex-1 rounded-2xl py-3.5 px-5 text-sm sm:text-base font-bold text-white" data-i18n="showRoleBtn">
+          <button id="toggle-secret-btn" type="button" class="btn-electric flex-1 flex items-center justify-center gap-2 rounded-2xl py-3.5 px-5 text-sm sm:text-base font-bold text-white" data-i18n="showRoleBtn">
             Mostrar rol i paraula
           </button>
-          <button id="next-player-btn" type="button" class="flex-1 rounded-2xl border border-blue-400/40 bg-navy-800 py-3.5 px-5 text-sm sm:text-base font-bold text-white hover:bg-navy-700" data-i18n="nextPlayerBtn">
+          <button id="next-player-btn" type="button" class="hidden flex-1 flex items-center justify-center gap-2 rounded-2xl border border-blue-400/40 bg-navy-800 py-3.5 px-5 text-sm sm:text-base font-bold text-white hover:bg-navy-700" data-i18n="nextPlayerBtn">
             Amagar i passar
           </button>
         </div>
@@ -345,7 +359,7 @@
             <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5" data-i18n="debateTitle">Qui és l'impostor?</h2>
             <p class="text-sm text-slate-300 mt-1">
               <span data-i18n="categoryPrefix">Categoria:</span> <strong id="debate-category" class="text-blue-300"></strong> ·
-              <span data-i18n="impostorsPrefix">Impostors en joc:</span> <strong id="debate-impostor-count" class="text-rose-300"></strong>
+              <span data-i18n="impostorsPrefix">Impostors en joc:</span> <strong id="debate-impostor-count" class="text-rose-300">?</strong>
             </p>
           </div>
 
@@ -436,8 +450,8 @@
   </main>
 
   <!-- Footer Legend (exact layout from image 1, WITHOUT ChatGPT) -->
-  <footer class="border-t border-blue-500/20 bg-navy-950/90 py-5 px-4">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-2.5 text-sm sm:text-base font-medium text-slate-300">
+  <footer class="border-t border-blue-500/20 bg-navy-950/90 py-4 sm:py-5 px-3 sm:px-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-2 text-xs sm:text-base font-medium text-slate-300 text-center">
       <span>Dissenyat per JABITXU</span>
       <span id="footer-emblem" class="inline-flex h-7 w-7 items-center justify-center"></span>
       <span>cuinat amb</span>
@@ -457,298 +471,104 @@
 
   <script>
     // =========================================================================
-    // 1. EMBLEM SVG, FAVICON & PWA MANIFEST
+    // 2. BRANDING, TRANSPARENT SVG FAVICON & PWA MANIFEST
     // =========================================================================
+    function buildTransparentEmblemSvg(size = 240) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="${size}" height="${size}" fill="none">` +
+        `<circle cx="76" cy="76" r="46" stroke="#0b4ee6" stroke-width="18" />` +
+        `<circle cx="76" cy="76" r="11" fill="#0b4ee6" />` +
+        `<circle cx="164" cy="76" r="46" stroke="#0b4ee6" stroke-width="18" />` +
+        `<circle cx="164" cy="76" r="11" fill="#0b4ee6" />` +
+        `<circle cx="120" cy="124" r="42" fill="none" stroke="#0b4ee6" stroke-width="18" />` +
+        `<path d="M74 163C84 192 156 192 166 163" stroke="#0b4ee6" stroke-width="18" stroke-linecap="butt" />` +
+        `</svg>`;
+    }
+
     function initBranding() {
-      const emblemSvg = document.getElementById('emblem-template').outerHTML
-        .replace(' class="hidden"', '')
-        .replace('id="emblem-template"', '');
+      const svgMarkup = buildTransparentEmblemSvg(240);
+      const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
 
-      const svgBlob = new Blob([emblemSvg], { type: 'image/svg+xml' });
-      const svgUrl = URL.createObjectURL(svgBlob);
+      const favEl = document.getElementById('favicon-svg');
+      const appleEl = document.getElementById('apple-icon');
+      const manifestEl = document.getElementById('manifest-link');
+      if (favEl) favEl.href = dataUrl;
+      if (appleEl) appleEl.href = dataUrl;
 
-      document.getElementById('favicon-svg').href = svgUrl;
-      document.getElementById('apple-icon').href = svgUrl;
+      if (manifestEl) {
+        const manifest = {
+          name: "Joc de l'Impostor",
+          short_name: 'Impostor',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#020b17',
+          theme_color: '#041326',
+          icons: [
+            { src: dataUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        manifestEl.href = `data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifest))}`;
+      }
 
-      document.getElementById('header-logo').innerHTML = emblemSvg.replace('width="240" height="240"', 'class="w-7 h-7"');
-      document.getElementById('footer-emblem').innerHTML = emblemSvg.replace('width="240" height="240"', 'class="w-7 h-7"');
-      document.getElementById('rules-emblem').innerHTML = emblemSvg.replace('width="240" height="240"', 'class="w-8 h-8"');
-      document.getElementById('reveal-emblem').innerHTML = emblemSvg.replace('width="240" height="240"', 'class="w-11 h-11"');
-
-      // Dynamic PWA Manifest
-      const manifest = {
-        name: "Joc de l'Impostor",
-        short_name: "Impostor",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#020b17",
-        theme_color: "#041326",
-        icons: [
-          { src: svgUrl, sizes: "any", type: "image/svg+xml", purpose: "any maskable" }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      document.getElementById('manifest-link').href = URL.createObjectURL(manifestBlob);
+      ['header-logo', 'reveal-emblem', 'rules-emblem', 'footer-emblem'].forEach(id => {
+        const target = document.getElementById(id);
+        if (target) {
+          target.innerHTML = buildTransparentEmblemSvg(240);
+          const svg = target.querySelector('svg');
+          if (svg) svg.setAttribute('class', 'w-full h-full');
+        }
+      });
     }
 
     // =========================================================================
-    // 2. TRANSLATIONS (CA default, ES, EN)
-    // =========================================================================
-    const I18N = {
-      ca: {
-        appTitle: "Joc de l'Impostor",
-        appSubtitle: "Deducció social · 1 mòbil o multijugador",
-        navPlay: "Jugar",
-        navRules: "Instruccions",
-        heroTitle: "Descobreix qui menteix abans que s'acabi el temps",
-        heroDesc: "Tots reben la mateixa paraula secreta excepte l'impostor. Dóna pistes sense fer-te evident i vota amb el teu grup.",
-        fetchWordsBtn: "Cercar paraules noves",
-        resetHistoryBtn: "Reiniciar historial",
-        modeTitle: "1. Mode de joc",
-        modeSingleTitle: "1 mòbil (Passa i juga)",
-        modeSingleDesc: "Cada jugador mira el seu rol en privat i passa el dispositiu.",
-        modeMultiTitle: "Cada jugador amb el seu mòbil",
-        modeMultiDesc: "Crea una sala amb codi/enllaç compartible o prova múltiples pestanyes.",
-        roomCodeLabel: "Codi de sala",
-        copyLinkBtn: "Copiar enllaç",
-        joinRoomBtn: "Unir-se",
-        selectYourSlot: "Tria el teu jugador en aquest dispositiu:",
-        multiSyncNote: "Nota tècnica: la sincronització en temps real funciona entre pestanyes del mateix navegador (BroadcastChannel) i mitjançant enllaç/codi codificat per compartir entre mòbils. Per a sincronització global en directe sense recarregar entre dispositius d'altres xarxes es requereix un servidor WebSocket/WebRTC.",
-        impostorsLabel: "2. Nombre d'impostors",
-        impRandom: "Aleatori (1-2)",
-        categoryLabel: "3. Categoria",
-        timerLabel: "Temps de debat",
-        playersTitle: "Jugadors",
-        addPlayer: "+ Afegir",
-        startGameBtn: "Començar partida",
-        turnOf: "És el torn de",
-        holdToRevealDesc: "Assegura't que ningú mira la pantalla i prem per revelar el teu rol.",
-        showRoleBtn: "Mostrar rol i paraula",
-        nextPlayerBtn: "Amagar i passar",
-        backToSetup: "Tornar a la configuració",
-        debatePhase: "Fase de debat",
-        debateTitle: "Qui és l'impostor?",
-        categoryPrefix: "Categoria:",
-        impostorsPrefix: "Impostors en joc:",
-        timeLeft: "Temps restant",
-        pauseBtn: "Pausa",
-        resumeBtn: "Reprendre",
-        voteTitle: "Votació del grup (tria els sospitosos)",
-        revealImpostorsBtn: "Revelar impostors i paraula",
-        newRoundBtn: "Nova ronda",
-        resultsTitle: "Resultat de la ronda",
-        theImpostorsAre: "Els impostors eren",
-        secretWordWas: "La paraula secreta era",
-        roleImpostor: "IMPOSTOR",
-        roleCivilian: "CIVIL",
-        hintImpostor: "No saps la paraula. Escolta les pistes i dissimula!",
-        hintCivilian: "Dóna una pista subtil sense dir la paraula exacta.",
-        rulesTitle: "Instruccions del Joc de l'Impostor",
-        rulesSubtitle: "Tot el que cal saber per jugar amb 1 mòbil o cadascú amb el seu.",
-        rulesOnePhoneTitle: "Com jugar amb 1 mòbil (Passa i juga)",
-        rulesOnePhone1: "Afegiu els noms dels jugadors i trieu el nombre d'impostors (1, 2 o aleatori).",
-        rulesOnePhone2: "Premeu Començar partida.",
-        rulesOnePhone3: "El primer jugador mira el seu rol en privat i prem Amagar i passar.",
-        rulesOnePhone4: "Quan tots hagin vist el seu rol, comença el debat i la votació.",
-        rulesMultiPhoneTitle: "Com jugar cadascú amb el seu mòbil",
-        rulesMultiPhone1: "Seleccioneu el mode Cada jugador amb el seu mòbil.",
-        rulesMultiPhone2: "Copieu l'enllaç de la sala o compartiu el codi amb el grup.",
-        rulesMultiPhone3: "Cada jugador selecciona el seu nom/slot al seu dispositiu.",
-        rulesMultiPhone4: "En iniciar la partida, cadascú veu el seu rol sense passar el mòbil.",
-        rulesWordsTitle: "Base de dades i reposició automàtica",
-        rulesWordsDesc: "L'aplicació incorpora milers de combinacions i paraules úniques guardades localment per evitar repeticions. Quan s'esgoten o es repeteixen totes les paraules del pool, el sistema consulta APIs públiques d'internet (Wikipedia / Datamuse) per afegir paraules noves automàticament.",
-        minPlayersErr: "Calen almenys 3 jugadors.",
-        twoImpErr: "Per a 2 impostors calen almenys 5 jugadors."
-      },
-      es: {
-        appTitle: "Juego del Impostor",
-        appSubtitle: "Deducción social · 1 móvil o multijugador",
-        navPlay: "Jugar",
-        navRules: "Instrucciones",
-        heroTitle: "Descubre quién miente antes de que acabe el tiempo",
-        heroDesc: "Todos reciben la misma palabra secreta excepto el impostor. Da pistas sin delatarte y vota con tu grupo.",
-        fetchWordsBtn: "Buscar palabras nuevas",
-        resetHistoryBtn: "Reiniciar historial",
-        modeTitle: "1. Modo de juego",
-        modeSingleTitle: "1 móvil (Pasa y juega)",
-        modeSingleDesc: "Cada jugador mira su rol en privado y pasa el dispositivo.",
-        modeMultiTitle: "Cada jugador con su móvil",
-        modeMultiDesc: "Crea una sala con código/enlace compartible o prueba múltiples pestañas.",
-        roomCodeLabel: "Código de sala",
-        copyLinkBtn: "Copiar enlace",
-        joinRoomBtn: "Unirse",
-        selectYourSlot: "Elige tu jugador en este dispositivo:",
-        multiSyncNote: "Nota técnica: la sincronización en tiempo real funciona entre pestañas del mismo navegador (BroadcastChannel) y mediante enlace/código codificado para compartir entre móviles. Para sincronización global en vivo entre redes distintas se requiere un servidor WebSocket/WebRTC.",
-        impostorsLabel: "2. Número de impostores",
-        impRandom: "Aleatorio (1-2)",
-        categoryLabel: "3. Categoría",
-        timerLabel: "Tiempo de debate",
-        playersTitle: "Jugadores",
-        addPlayer: "+ Añadir",
-        startGameBtn: "Empezar partida",
-        turnOf: "Es el turno de",
-        holdToRevealDesc: "Asegúrate de que nadie mire la pantalla y pulsa para revelar tu rol.",
-        showRoleBtn: "Mostrar rol y palabra",
-        nextPlayerBtn: "Ocultar y pasar",
-        backToSetup: "Volver a la configuración",
-        debatePhase: "Fase de debate",
-        debateTitle: "¿Quién es el impostor?",
-        categoryPrefix: "Categoría:",
-        impostorsPrefix: "Impostores en juego:",
-        timeLeft: "Tiempo restante",
-        pauseBtn: "Pausa",
-        resumeBtn: "Reanudar",
-        voteTitle: "Votación del grupo (elige sospechosos)",
-        revealImpostorsBtn: "Revelar impostores y palabra",
-        newRoundBtn: "Nueva ronda",
-        resultsTitle: "Resultado de la ronda",
-        theImpostorsAre: "Los impostores eran",
-        secretWordWas: "La palabra secreta era",
-        roleImpostor: "IMPOSTOR",
-        roleCivilian: "CIVIL",
-        hintImpostor: "No sabes la palabra. Escucha las pistas y disimula.",
-        hintCivilian: "Da una pista sutil sin decir la palabra exacta.",
-        rulesTitle: "Instrucciones del Juego del Impostor",
-        rulesSubtitle: "Todo lo que necesitas saber para jugar con 1 móvil o cada uno con el suyo.",
-        rulesOnePhoneTitle: "Cómo jugar con 1 móvil (Pasa y juega)",
-        rulesOnePhone1: "Añade los nombres de los jugadores y elige el número de impostores.",
-        rulesOnePhone2: "Pulsa Empezar partida.",
-        rulesOnePhone3: "Cada jugador ve su rol en privado y pulsa Ocultar y pasar.",
-        rulesOnePhone4: "Al terminar los turnos, comienza el debate y la votación.",
-        rulesMultiPhoneTitle: "Cómo jugar cada uno con su móvil",
-        rulesMultiPhone1: "Selecciona el modo Cada jugador con su móvil.",
-        rulesMultiPhone2: "Copia el enlace de la sala o comparte el código.",
-        rulesMultiPhone3: "Cada jugador selecciona su puesto en su dispositivo.",
-        rulesMultiPhone4: "Al iniciar, cada uno ve su rol sin pasar el móvil.",
-        rulesWordsTitle: "Base de datos y reposición automática",
-        rulesWordsDesc: "Incluye miles de combinaciones y palabras únicas guardadas localmente. Cuando se agotan, consulta APIs públicas de internet (Wikipedia / Datamuse) para añadir palabras nuevas.",
-        minPlayersErr: "Hacen falta al menos 3 jugadores.",
-        twoImpErr: "Para 2 impostores hacen falta al menos 5 jugadores."
-      },
-      en: {
-        appTitle: "Impostor Game",
-        appSubtitle: "Social deduction · 1 phone or multiplayer",
-        navPlay: "Play",
-        navRules: "Instructions",
-        heroTitle: "Find out who is lying before time runs out",
-        heroDesc: "Everyone gets the same secret word except the impostor. Give subtle clues and vote with your group.",
-        fetchWordsBtn: "Fetch new words",
-        resetHistoryBtn: "Reset history",
-        modeTitle: "1. Game mode",
-        modeSingleTitle: "1 phone (Pass & play)",
-        modeSingleDesc: "Each player checks their role privately and passes the device.",
-        modeMultiTitle: "Everyone on their own phone",
-        modeMultiDesc: "Create a room with a shareable code/link or test across tabs.",
-        roomCodeLabel: "Room code",
-        copyLinkBtn: "Copy link",
-        joinRoomBtn: "Join",
-        selectYourSlot: "Pick your player slot on this device:",
-        multiSyncNote: "Technical note: live sync works across tabs in the same browser (BroadcastChannel) and via encoded room link/code. Global real-time sync across external networks requires a WebSocket/WebRTC server.",
-        impostorsLabel: "2. Number of impostors",
-        impRandom: "Random (1-2)",
-        categoryLabel: "3. Category",
-        timerLabel: "Debate timer",
-        playersTitle: "Players",
-        addPlayer: "+ Add",
-        startGameBtn: "Start game",
-        turnOf: "It's the turn of",
-        holdToRevealDesc: "Make sure nobody is peeking and tap to reveal your role.",
-        showRoleBtn: "Show role & word",
-        nextPlayerBtn: "Hide & pass",
-        backToSetup: "Back to setup",
-        debatePhase: "Debate phase",
-        debateTitle: "Who is the impostor?",
-        categoryPrefix: "Category:",
-        impostorsPrefix: "Impostors in play:",
-        timeLeft: "Time left",
-        pauseBtn: "Pause",
-        resumeBtn: "Resume",
-        voteTitle: "Group vote (select suspects)",
-        revealImpostorsBtn: "Reveal impostors & word",
-        newRoundBtn: "New round",
-        resultsTitle: "Round results",
-        theImpostorsAre: "The impostors were",
-        secretWordWas: "The secret word was",
-        roleImpostor: "IMPOSTOR",
-        roleCivilian: "CIVILIAN",
-        hintImpostor: "You don't know the word. Listen closely and blend in.",
-        hintCivilian: "Give a subtle clue without saying the exact word.",
-        rulesTitle: "Impostor Game Instructions",
-        rulesSubtitle: "Everything you need to play with 1 phone or everyone on their own.",
-        rulesOnePhoneTitle: "How to play on 1 phone (Pass & play)",
-        rulesOnePhone1: "Add player names and choose the impostor count (1, 2, or random).",
-        rulesOnePhone2: "Tap Start game.",
-        rulesOnePhone3: "Each player checks their role privately and taps Hide & pass.",
-        rulesOnePhone4: "Once everyone has viewed their role, debate and vote.",
-        rulesMultiPhoneTitle: "How to play on everyone's phone",
-        rulesMultiPhone1: "Select Everyone on their own phone.",
-        rulesMultiPhone2: "Copy the room link or share the room code.",
-        rulesMultiPhone3: "Each player picks their slot on their device.",
-        rulesMultiPhone4: "When the game starts, everyone sees their own role.",
-        rulesWordsTitle: "Word database & auto-replenishment",
-        rulesWordsDesc: "Includes thousands of local unique words & combinations tracked in localStorage. When exhausted, it queries public internet APIs (Wikipedia / Datamuse) to fetch fresh words.",
-        minPlayersErr: "At least 3 players are required.",
-        twoImpErr: "At least 5 players are required for 2 impostors."
-      }
-    };
-
-    // =========================================================================
-    // 3. LARGE WORD DATABASE (Thousands of unique combinations + API Replenish)
+    // 3. LARGE WORD DATABASE (Single words only + strict API filter)
     // =========================================================================
     const BASE_WORDS = {
       ca: {
-        animals: ['Dofí', 'Llop', 'Àliga', 'Camaleó', 'Pingüí', 'Tauró', 'Òliba', 'Cérvol', 'Fòca', 'Mussol', 'Tigre', 'Elefant', 'Koala', 'Flamenc', 'Tortuga', 'Cavall', 'Guineu', 'Ós polar', 'Cangur', 'Pop'],
-        food: ['Croissant', 'Paella', 'Sushi', 'Xocolata', 'Formatge', 'Pizza', 'Hummus', 'Tacos', 'Gelat', 'Truita', 'Fideuada', 'Crema catalana', 'Ramen', 'Empanada', 'Melmelada', 'Ginestà', 'Torró', 'Escudella', 'Ceviche', 'Fondue'],
-        places: ['Far', 'Biblioteca', 'Aeroport', 'Museu', 'Castell', 'Mercat', 'Observatori', 'Cova', 'Submarí', 'Estadi', 'Monestir', 'Refugi', 'Port', 'Jardí botànic', 'Volcà', 'Glacera', 'Aquari', 'Teatre', 'Mirador', 'Desert'],
-        objects: ['Brúixola', 'Rellotge de sorra', 'Llanterna', 'Paraigua', 'Telescopi', 'Clau mestra', 'Mirall', 'Guitarra', 'Bàscula', 'Cadenat', 'Dau', 'Impressora', 'Termòmetre', 'Vinil', 'Maleta', 'Prismàtics', 'Martell', 'Calaixera', 'Encenedor', 'Candeler'],
-        professions: ['Astrònom', 'Bomber', 'Arquitecte', 'Xef', 'Arqueòleg', 'Fariner', 'Traductor', 'Pilot', 'Botànic', 'Escultor', 'Detectiu', 'Veterinari', 'Cartògraf', 'Luthier', 'Sommelier', 'Mariners', 'Fuster', 'Periodista', 'Acrobata', 'Apicultor'],
-        culture: ['Òpera', 'Còmic', 'Festa major', 'Cinema mut', 'JAZZ', 'Origami', 'Grafiti', 'Teatre d’ombres', 'Castellers', 'Ballet', 'Poesia', 'Videojoc', 'Documental', 'Circ', 'Mural', 'Fanzine', 'Cabaret', 'Coral', 'Titelles', 'Festival'],
-        sports: ['Escalada', 'Rem', 'Esgrima', 'Surf', 'Tir amb arc', 'Patinatge', 'Bàdminton', 'Ciclisme', 'Natació', 'Voleibol', 'Kayak', 'Atletisme', 'Hoquei', 'Bàsquet', 'Triatló', 'Pàdel', 'Golf', 'Boxa', 'Judo', 'Dards'],
-        nature: ['Aurora boreal', 'Cascada', 'Escull', 'Canyó', 'Bosc de boira', 'Gèiser', 'Duna', 'Estalactita', 'Delta', 'Prat alpí', 'Marea', 'Nebulosa', 'Aiguamoll', 'Acantilat', 'Bosquet', 'Torrent', 'Cràter', 'Manglar', 'Estepa', 'Archipèlag']
+        animals: ['Dofí', 'Llop', 'Àliga', 'Camaleó', 'Pingüí', 'Tauró', 'Òliba', 'Cérvol', 'Fòca', 'Mussol', 'Tigre', 'Elefant', 'Koala', 'Flamenc', 'Tortuga', 'Cavall', 'Guineu', 'Ós', 'Cangur', 'Pop', 'Lleó', 'Guepard', 'Hiena', 'Castor', 'Esquirol', 'Colom', 'Corb', 'Falcó', 'Iguana', 'Llangardaix', 'Granota', 'Gripau', 'Cranc', 'Gamba', 'Balena', 'Orca', 'Morsa', 'Ren', 'Cabra', 'Ovella', 'Vaca', 'Porc', 'Gall', 'Gallina', 'Ànec', 'Oca', 'Cigne', 'Estruç', 'Eriçó', 'Talp'],
+        food: ['Croissant', 'Paella', 'Sushi', 'Xocolata', 'Formatge', 'Pizza', 'Hummus', 'Tacos', 'Gelat', 'Truita', 'Fideuada', 'Ramen', 'Empanada', 'Melmelada', 'Torró', 'Escudella', 'Ceviche', 'Fondue', 'Xurros', 'Pa', 'Arròs', 'Pasta', 'Sopa', 'Amanida', 'Poma', 'Pera', 'Plàtan', 'Taronja', 'Llimona', 'Maduixa', 'Cirera', 'Raïm', 'Síndria', 'Meló', 'Préssec', 'Figa', 'Alvocat', 'Tomàquet', 'Ceba', 'All', 'Patata', 'Pastanaga', 'Bròquil', 'Blat', 'Mel', 'Sucre', 'Sal', 'Cafè', 'Te'],
+        places: ['Far', 'Biblioteca', 'Aeroport', 'Museu', 'Castell', 'Mercat', 'Observatori', 'Cova', 'Submarí', 'Estadi', 'Monestir', 'Refugi', 'Port', 'Volcà', 'Glacera', 'Aquari', 'Teatre', 'Mirador', 'Desert', 'Escola', 'Hospital', 'Hotel', 'Banc', 'Cinema', 'Farmàcia', 'Fleca', 'Parc', 'Plaça', 'Pont', 'Túnel', 'Estació', 'Platja', 'Muntanya', 'Bosc', 'Illa', 'Vall', 'Riu', 'Llac', 'Ciutat', 'Poble', 'Granja', 'Oficina', 'Gimnàs', 'Presó', 'Palau', 'Catedral', 'Cementiri', 'Camp', 'Zoo'],
+        objects: ['Brúixola', 'Llanterna', 'Paraigua', 'Telescopi', 'Clau', 'Mirall', 'Guitarra', 'Bàscula', 'Cadenat', 'Dau', 'Impressora', 'Termòmetre', 'Vinil', 'Maleta', 'Prismàtics', 'Martell', 'Calaixera', 'Encenedor', 'Candeler', 'Cadira', 'Taula', 'Llàntia', 'Rellotge', 'Telèfon', 'Ordinador', 'Teclat', 'Ratolí', 'Llibre', 'Quadern', 'Llapis', 'Bolígraf', 'Tisores', 'Ganivet', 'Forquilla', 'Cullera', 'Plat', 'Got', 'Tassa', 'Ampolla', 'Galleda', 'Escombra', 'Fregadora', 'Sofà', 'Llit', 'Coixí', 'Manta', 'Catifa', 'Cortina', 'Ulleres', 'Barret'],
+        professions: ['Astrònom', 'Bomber', 'Arquitecte', 'Xef', 'Arqueòleg', 'Fariner', 'Traductor', 'Pilot', 'Botànic', 'Escultor', 'Detectiu', 'Veterinari', 'Cartògraf', 'Luthier', 'Sommelier', 'Mariner', 'Fuster', 'Periodista', 'Acrobata', 'Apicultor', 'Metge', 'Infermer', 'Mestre', 'Advocat', 'Jutge', 'Policia', 'Cuiner', 'Cambrer', 'Fotògraf', 'Pintor', 'Músic', 'Actor', 'Cantant', 'Ballarí', 'Enginyer', 'Mecànic', 'Electricista', 'Lampista', 'Pagès', 'Ramader', 'Pesquer', 'Carter', 'Perruquer', 'Sastre', 'Joier', 'Rellotger', 'Bibliotecari', 'Guia', 'Àrbitre', 'Entrenador'],
+        culture: ['Òpera', 'Còmic', 'Cinema', 'Jazz', 'Origami', 'Grafiti', 'Castellers', 'Ballet', 'Poesia', 'Videojoc', 'Documental', 'Circ', 'Mural', 'Fanzine', 'Cabaret', 'Coral', 'Titelles', 'Festival', 'Novel·la', 'Teatre', 'Escultura', 'Pintura', 'Fotografia', 'Dansa', 'Ràdio', 'Televisió', 'Revista', 'Diari', 'Museu', 'Galeria', 'Concert', 'Disc', 'Vinil', 'Sèrie', 'Anime', 'Manga', 'Màgia', 'Pantomima', 'Sarsuela', 'Havanera', 'Festa', 'Desfilada', 'Focs', 'Carnaval', 'Tió', 'Castanyada', 'Mercat', 'Biblioteca', 'Ateneu'],
+        sports: ['Escalada', 'Rem', 'Esgrima', 'Surf', 'Patinatge', 'Bàdminton', 'Ciclisme', 'Natació', 'Voleibol', 'Kayak', 'Atletisme', 'Hoquei', 'Bàsquet', 'Triatló', 'Pàdel', 'Golf', 'Boxa', 'Judo', 'Dards', 'Futbol', 'Tennis', 'Rugbi', 'Handbol', 'Beisbol', 'Criquet', 'Esquí', 'Snowboard', 'Hípica', 'Vela', 'Piragüisme', 'Halterofília', 'Lluita', 'Karate', 'Taekwondo', 'Tir', 'Arqueria', 'Bici', 'Marató', 'Salt', 'Llançament', 'Patí', 'Escacs', 'Billar', 'Bolos', 'Petanca', 'Corfbol', 'Waterpolo', 'Apnea', 'Busseig'],
+        nature: ['Aurora', 'Cascada', 'Escull', 'Canyó', 'Gèiser', 'Duna', 'Estalactita', 'Delta', 'Marea', 'Nebulosa', 'Aiguamoll', 'Bosquet', 'Torrent', 'Cràter', 'Manglar', 'Estepa', 'Arxipèlag', 'Sol', 'Lluna', 'Estrella', 'Planeta', 'Cometa', 'Núvol', 'Pluja', 'Neu', 'Gel', 'Vent', 'Tempesta', 'Llamp', 'Tro', 'Boira', 'Rosada', 'Pedra', 'Argila', 'Sorra', 'Terra', 'Arbre', 'Fulla', 'Flor', 'Arrel', 'Fusta', 'Molsa', 'Falguera', 'Cactus', 'Palmera', 'Pi', 'Roure', 'Faig']
       },
       es: {
-        animals: ['Delfín', 'Lobo', 'Águila', 'Camaleón', 'Pingüino', 'Tiburón', 'Lechuza', 'Ciervo', 'Foca', 'Búho', 'Tigre', 'Elefante', 'Koala', 'Flamenco', 'Tortuga', 'Caballo', 'Zorro', 'Oso polar', 'Canguro', 'Pulpo'],
-        food: ['Croissant', 'Paella', 'Sushi', 'Chocolate', 'Queso', 'Pizza', 'Hummus', 'Tacos', 'Helado', 'Tortilla', 'Fideuá', 'Crema catalana', 'Ramen', 'Empanada', 'Mermelada', 'Turrón', 'Cocido', 'Ceviche', 'Fondue', ' Churros'],
-        places: ['Faro', 'Biblioteca', 'Aeropuerto', 'Museo', 'Castillo', 'Mercado', 'Observatorio', 'Cueva', 'Submarino', 'Estadio', 'Monasterio', 'Refugio', 'Puerto', 'Jardín botánico', 'Volcán', 'Glaciar', 'Acuario', 'Teatro', 'Mirador', 'Desierto'],
-        objects: ['Brújula', 'Reloj de arena', 'Linterna', 'Paraguas', 'Telescopio', 'Llave maestra', 'Espejo', 'Guitarra', 'Báscula', 'Candado', 'Dado', 'Impresora', 'Termómetro', 'Vinilo', 'Maleta', 'Prismáticos', 'Martillo', 'Cajonera', 'Encendedor', 'Candelabro'],
-        professions: ['Astrónomo', 'Bombero', 'Arquitecto', 'Chef', 'Arqueólogo', 'Molinero', 'Traductor', 'Piloto', 'Botánico', 'Escultor', 'Detective', 'Veterinario', 'Cartógrafo', 'Luthier', 'Sumiller', 'Marinero', 'Carpintero', 'Periodista', 'Acróbata', 'Apicultor'],
-        culture: ['Ópera', 'Cómic', 'Fiesta mayor', 'Cine mudo', 'Jazz', 'Origami', 'Grafiti', 'Teatro de sombras', 'Castellers', 'Ballet', 'Poesía', 'Videojuego', 'Documental', 'Circo', 'Mural', 'Fanzine', 'Cabaret', 'Coral', 'Títeres', 'Festival'],
-        sports: ['Escalada', 'Remo', 'Esgrima', 'Surf', 'Tiro con arco', 'Patinaje', 'Bádminton', 'Ciclismo', 'Natación', 'Voleibol', 'Kayak', 'Atletismo', 'Hockey', 'Baloncesto', 'Triatlón', 'Pádel', 'Golf', 'Boxeo', 'Judo', 'Dardos'],
-        nature: ['Aurora boreal', 'Cascada', 'Arrecife', 'Cañón', 'Bosque nuboso', 'Géiser', 'Duna', 'Estalactita', 'Delta', 'Prado alpino', 'Marea', 'Nebulosa', 'Humedal', 'Acantilado', 'Arboleda', 'Torrente', 'Cráter', 'Manglar', 'Estepa', 'Archipiélago']
+        animals: ['Delfín', 'Lobo', 'Águila', 'Camaleón', 'Pingüino', 'Tiburón', 'Lechuza', 'Ciervo', 'Foca', 'Búho', 'Tigre', 'Elefante', 'Koala', 'Flamenco', 'Tortuga', 'Caballo', 'Zorro', 'Oso', 'Canguro', 'Pulpo', 'León', 'Guepardo', 'Hiena', 'Castor', 'Ardilla', 'Paloma', 'Cuervo', 'Halcón', 'Iguana', 'Lagarto', 'Rana', 'Sapo', 'Cangrejo', 'Gamba', 'Ballena', 'Orca', 'Morsa', 'Reno', 'Cabra', 'Oveja', 'Vaca', 'Cerdo', 'Gallo', 'Gallina', 'Pato', 'Oca', 'Cisne', 'Avestruz', 'Erizo', 'Topo'],
+        food: ['Croissant', 'Paella', 'Sushi', 'Chocolate', 'Queso', 'Pizza', 'Hummus', 'Tacos', 'Helado', 'Tortilla', 'Fideuá', 'Ramen', 'Empanada', 'Mermelada', 'Turrón', 'Cocido', 'Ceviche', 'Fondue', 'Churros', 'Pan', 'Arroz', 'Pasta', 'Sopa', 'Ensalada', 'Manzana', 'Pera', 'Plátano', 'Naranja', 'Limón', 'Fresa', 'Cereza', 'Uva', 'Sandía', 'Melón', 'Melocotón', 'Higo', 'Aguacate', 'Tomate', 'Cebolla', 'Ajo', 'Patata', 'Zanahoria', 'Brócoli', 'Trigo', 'Miel', 'Azúcar', 'Sal', 'Café', 'Té'],
+        places: ['Faro', 'Biblioteca', 'Aeropuerto', 'Museo', 'Castillo', 'Mercado', 'Observatorio', 'Cueva', 'Submarino', 'Estadio', 'Monasterio', 'Refugio', 'Puerto', 'Volcán', 'Glaciar', 'Acuario', 'Teatro', 'Mirador', 'Desierto', 'Escuela', 'Hospital', 'Hotel', 'Banco', 'Cine', 'Farmacia', 'Panadería', 'Parque', 'Plaza', 'Puente', 'Túnel', 'Estación', 'Playa', 'Montaña', 'Bosque', 'Isla', 'Valle', 'Río', 'Lago', 'Ciudad', 'Pueblo', 'Granja', 'Oficina', 'Gimnasio', 'Cárcel', 'Palacio', 'Catedral', 'Cementerio', 'Campo', 'Zoo'],
+        objects: ['Brújula', 'Linterna', 'Paraguas', 'Telescopio', 'Llave', 'Espejo', 'Guitarra', 'Báscula', 'Candado', 'Dado', 'Impresora', 'Termómetro', 'Vinilo', 'Maleta', 'Prismáticos', 'Martillo', 'Cajonera', 'Mechero', 'Candelabro', 'Silla', 'Mesa', 'Lámpara', 'Reloj', 'Teléfono', 'Ordenador', 'Teclado', 'Ratón', 'Libro', 'Cuaderno', 'Lápiz', 'Bolígrafo', 'Tijeras', 'Cuchillo', 'Tenedor', 'Cuchara', 'Plato', 'Vaso', 'Taza', 'Botella', 'Cubo', 'Escoba', 'Fregona', 'Sofá', 'Cama', 'Almohada', 'Manta', 'Alfombra', 'Cortina', 'Gafas', 'Sombrero'],
+        professions: ['Astrónomo', 'Bombero', 'Arquitecto', 'Chef', 'Arqueólogo', 'Molinero', 'Traductor', 'Piloto', 'Botánico', 'Escultor', 'Detective', 'Veterinario', 'Cartógrafo', 'Luthier', 'Sumiller', 'Marinero', 'Carpintero', 'Periodista', 'Acróbata', 'Apicultor', 'Médico', 'Enfermero', 'Maestro', 'Abogado', 'Juez', 'Policía', 'Cocinero', 'Camarero', 'Fotógrafo', 'Pintor', 'Músico', 'Actor', 'Cantante', 'Bailarín', 'Ingeniero', 'Mecánico', 'Electricista', 'Fontanero', 'Agricultor', 'Ganadero', 'Pescador', 'Cartero', 'Peluquero', 'Sastre', 'Joyero', 'Relojero', 'Bibliotecario', 'Guía', 'Árbitro', 'Entrenador'],
+        culture: ['Ópera', 'Cómic', 'Cine', 'Jazz', 'Origami', 'Grafiti', 'Ballet', 'Poesía', 'Videojuego', 'Documental', 'Circo', 'Mural', 'Fanzine', 'Cabaret', 'Coral', 'Títeres', 'Festival', 'Novela', 'Teatro', 'Escultura', 'Pintura', 'Fotografía', 'Danza', 'Radio', 'Televisión', 'Revista', 'Diario', 'Museo', 'Galería', 'Concierto', 'Disco', 'Vinilo', 'Serie', 'Anime', 'Manga', 'Magia', 'Pantomima', 'Zarzuela', 'Fiesta', 'Desfile', 'Fuegos', 'Carnaval', 'Mercado', 'Biblioteca', 'Ateneo'],
+        sports: ['Escalada', 'Remo', 'Esgrima', 'Surf', 'Patinaje', 'Bádminton', 'Ciclismo', 'Natación', 'Voleibol', 'Kayak', 'Atletismo', 'Hockey', 'Baloncesto', 'Triatlón', 'Pádel', 'Golf', 'Boxeo', 'Judo', 'Dardos', 'Fútbol', 'Tenis', 'Rugbi', 'Balonmano', 'Béisbol', 'Críquet', 'Esquí', 'Snowboard', 'Hípica', 'Vela', 'Piragüismo', 'Halterofilia', 'Lucha', 'Karate', 'Taekwondo', 'Tiro', 'Arquería', 'Bicicleta', 'Maratón', 'Salto', 'Lanzamiento', 'Patín', 'Ajedrez', 'Billar', 'Bolos', 'Petanca', 'Waterpolo', 'Buceo'],
+        nature: ['Aurora', 'Cascada', 'Arrecife', 'Cañón', 'Géiser', 'Duna', 'Estalactita', 'Delta', 'Marea', 'Nebulosa', 'Humedal', 'Acantilado', 'Arboleda', 'Torrente', 'Cráter', 'Manglar', 'Estepa', 'Archipiélago', 'Sol', 'Luna', 'Estrella', 'Planeta', 'Cometa', 'Nube', 'Lluvia', 'Nieve', 'Hielo', 'Viento', 'Tormenta', 'Rayo', 'Trueno', 'Arcoíris', 'Niebla', 'Rocío', 'Piedra', 'Arcilla', 'Arena', 'Tierra', 'Árbol', 'Hoja', 'Flor', 'Raíz', 'Madera', 'Musgo', 'Helecho', 'Cactus', 'Palmera', 'Pino', 'Roble', 'Haya']
       },
       en: {
-        animals: ['Dolphin', 'Wolf', 'Eagle', 'Chameleon', 'Penguin', 'Shark', 'Barn Owl', 'Stag', 'Seal', 'Owl', 'Tiger', 'Elephant', 'Koala', 'Flamingo', 'Turtle', 'Horse', 'Fox', 'Polar Bear', 'Kangaroo', 'Octopus'],
-        food: ['Croissant', 'Paella', 'Sushi', 'Chocolate', 'Cheese', 'Pizza', 'Hummus', 'Tacos', 'Ice Cream', 'Omelette', 'Noodles', 'Custard', 'Ramen', 'Empanada', 'Jam', 'Nougat', 'Stew', 'Ceviche', 'Fondue', 'Pretzel'],
-        places: ['Lighthouse', 'Library', 'Airport', 'Museum', 'Castle', 'Market', 'Observatory', 'Cave', 'Submarine', 'Stadium', 'Monastery', 'Shelter', 'Harbor', 'Botanical Garden', 'Volcano', 'Glacier', 'Aquarium', 'Theater', 'Lookout', 'Desert'],
-        objects: ['Compass', 'Hourglass', 'Flashlight', 'Umbrella', 'Telescope', 'Master Key', 'Mirror', 'Guitar', 'Scale', 'Padlock', 'Dice', 'Printer', 'Thermometer', 'Vinyl', 'Suitcase', 'Binoculars', 'Hammer', 'Dresser', 'Lighter', 'Candlestick'],
-        professions: ['Astronomer', 'Firefighter', 'Architect', 'Chef', 'Archaeologist', 'Miller', 'Translator', 'Pilot', 'Botanist', 'Sculptor', 'Detective', 'Veterinarian', 'Cartographer', 'Luthier', 'Sommelier', 'Sailor', 'Carpenter', 'Journalist', 'Acrobat', 'Beekeeper'],
-        culture: ['Opera', 'Comic', 'Town Festival', 'Silent Film', 'Jazz', 'Origami', 'Graffiti', 'Shadow Theater', 'Human Towers', 'Ballet', 'Poetry', 'Video Game', 'Documentary', 'Circus', 'Mural', 'Fanzine', 'Cabaret', 'Choir', 'Puppets', 'Festival'],
-        sports: ['Climbing', 'Rowing', 'Fencing', 'Surfing', 'Archery', 'Skating', 'Badminton', 'Cycling', 'Swimming', 'Volleyball', 'Kayak', 'Athletics', 'Hockey', 'Basketball', 'Triathlon', 'Padel', 'Golf', 'Boxing', 'Judo', 'Darts'],
-        nature: ['Aurora Borealis', 'Waterfall', 'Reef', 'Canyon', 'Cloud Forest', 'Geyser', 'Dune', 'Stalactite', 'Delta', 'Alpine Meadow', 'Tide', 'Nebula', 'Wetland', 'Cliff', 'Grove', 'Rapids', 'Crater', 'Mangrove', 'Steppe', 'Archipelago']
+        animals: ['Dolphin', 'Wolf', 'Eagle', 'Chameleon', 'Penguin', 'Shark', 'Owl', 'Stag', 'Seal', 'Tiger', 'Elephant', 'Koala', 'Flamingo', 'Turtle', 'Horse', 'Fox', 'Bear', 'Kangaroo', 'Octopus', 'Lion', 'Cheetah', 'Hyena', 'Beaver', 'Squirrel', 'Pigeon', 'Crow', 'Falcon', 'Iguana', 'Lizard', 'Frog', 'Toad', 'Crab', 'Shrimp', 'Whale', 'Orca', 'Walrus', 'Reindeer', 'Goat', 'Sheep', 'Cow', 'Pig', 'Rooster', 'Hen', 'Duck', 'Goose', 'Swan', 'Ostrich', 'Hedgehog', 'Mole'],
+        food: ['Croissant', 'Paella', 'Sushi', 'Chocolate', 'Cheese', 'Pizza', 'Hummus', 'Tacos', 'IceCream', 'Omelette', 'Noodles', 'Custard', 'Ramen', 'Empanada', 'Jam', 'Nougat', 'Stew', 'Ceviche', 'Fondue', 'Pretzel', 'Bread', 'Rice', 'Pasta', 'Soup', 'Salad', 'Apple', 'Pear', 'Banana', 'Orange', 'Lemon', 'Strawberry', 'Cherry', 'Grape', 'Watermelon', 'Melon', 'Peach', 'Fig', 'Avocado', 'Tomato', 'Onion', 'Garlic', 'Potato', 'Carrot', 'Broccoli', 'Wheat', 'Honey', 'Sugar', 'Salt', 'Coffee', 'Tea'],
+        places: ['Lighthouse', 'Library', 'Airport', 'Museum', 'Castle', 'Market', 'Observatory', 'Cave', 'Submarine', 'Stadium', 'Monastery', 'Shelter', 'Harbor', 'Volcano', 'Glacier', 'Aquarium', 'Theater', 'Lookout', 'Desert', 'School', 'Hospital', 'Hotel', 'Bank', 'Cinema', 'Pharmacy', 'Bakery', 'Park', 'Square', 'Bridge', 'Tunnel', 'Station', 'Beach', 'Mountain', 'Forest', 'Island', 'Valley', 'River', 'Lake', 'City', 'Village', 'Farm', 'Office', 'Gym', 'Prison', 'Palace', 'Cathedral', 'Cemetery', 'Field', 'Zoo'],
+        objects: ['Compass', 'Hourglass', 'Flashlight', 'Umbrella', 'Telescope', 'Key', 'Mirror', 'Guitar', 'Scale', 'Padlock', 'Dice', 'Printer', 'Thermometer', 'Vinyl', 'Suitcase', 'Binoculars', 'Hammer', 'Dresser', 'Lighter', 'Candlestick', 'Chair', 'Table', 'Lamp', 'Clock', 'Phone', 'Computer', 'Keyboard', 'Mouse', 'Book', 'Notebook', 'Pencil', 'Pen', 'Scissors', 'Knife', 'Fork', 'Spoon', 'Plate', 'Glass', 'Mug', 'Bottle', 'Bucket', 'Broom', 'Mop', 'Sofa', 'Bed', 'Pillow', 'Blanket', 'Rug', 'Curtain', 'Glasses', 'Hat'],
+        professions: ['Astronomer', 'Firefighter', 'Architect', 'Chef', 'Archaeologist', 'Miller', 'Translator', 'Pilot', 'Botanist', 'Sculptor', 'Detective', 'Veterinarian', 'Cartographer', 'Luthier', 'Sommelier', 'Sailor', 'Carpenter', 'Journalist', 'Acrobat', 'Beekeeper', 'Doctor', 'Nurse', 'Teacher', 'Lawyer', 'Judge', 'Police', 'Cook', 'Waiter', 'Photographer', 'Painter', 'Musician', 'Actor', 'Singer', 'Dancer', 'Engineer', 'Mechanic', 'Electrician', 'Plumber', 'Farmer', 'Fisher', 'Postman', 'Barber', 'Tailor', 'Jeweler', 'Watchmaker', 'Librarian', 'Guide', 'Referee', 'Coach'],
+        culture: ['Opera', 'Comic', 'Cinema', 'Jazz', 'Origami', 'Graffiti', 'Ballet', 'Poetry', 'Videogame', 'Documentary', 'Circus', 'Mural', 'Fanzine', 'Cabaret', 'Choir', 'Puppets', 'Festival', 'Novel', 'Theater', 'Sculpture', 'Painting', 'Photography', 'Dance', 'Radio', 'Television', 'Magazine', 'Newspaper', 'Museum', 'Gallery', 'Concert', 'Album', 'Vinyl', 'Series', 'Anime', 'Manga', 'Magic', 'Pantomime', 'Party', 'Parade', 'Fireworks', 'Carnival', 'Market', 'Library', 'Club'],
+        sports: ['Climbing', 'Rowing', 'Fencing', 'Surfing', 'Archery', 'Skating', 'Badminton', 'Cycling', 'Swimming', 'Volleyball', 'Kayak', 'Athletics', 'Hockey', 'Basketball', 'Triathlon', 'Padel', 'Golf', 'Boxing', 'Judo', 'Darts', 'Football', 'Tennis', 'Pingpong', 'Rugby', 'Handball', 'Baseball', 'Cricket', 'Skiing', 'Snowboard', 'Equestrian', 'Sailing', 'Canoeing', 'Weightlifting', 'Wrestling', 'Karate', 'Taekwondo', 'Shooting', 'Marathon', 'Jump', 'Throw', 'Chess', 'Billiards', 'Bowling', 'Waterpolo', 'Diving'],
+        nature: ['Aurora', 'Waterfall', 'Reef', 'Canyon', 'Geyser', 'Dune', 'Stalactite', 'Delta', 'Tide', 'Nebula', 'Wetland', 'Cliff', 'Grove', 'Rapids', 'Crater', 'Mangrove', 'Steppe', 'Archipelago', 'Sun', 'Moon', 'Star', 'Planet', 'Comet', 'Cloud', 'Rain', 'Snow', 'Ice', 'Wind', 'Storm', 'Lightning', 'Thunder', 'Rainbow', 'Fog', 'Dew', 'Stone', 'Clay', 'Sand', 'Soil', 'Tree', 'Leaf', 'Flower', 'Root', 'Wood', 'Moss', 'Fern', 'Cactus', 'Palm', 'Pine', 'Oak', 'Beech']
       }
     };
 
-    const MODIFIERS = {
-      ca: ['daurat', 'antic', 'subaquàtic', 'nocturn', 'gegant', 'miniatura', 'perduts', 'celestial', 'elèctric', 'silenciós', 'de vidre', 'd’hivern', 'tropical', 'reial', 'misteriós', 'portàtil'],
-      es: ['dorado', 'antiguo', 'subacuático', 'nocturno', 'gigante', 'miniatura', 'perdido', 'celestial', 'eléctrico', 'silencioso', 'de cristal', 'de invierno', 'tropical', 'real', 'misterioso', 'portátil'],
-      en: ['golden', 'ancient', 'underwater', 'nocturnal', 'giant', 'miniature', 'lost', 'celestial', 'electric', 'silent', 'glass', 'winter', 'tropical', 'royal', 'mysterious', 'portable']
-    };
+    function isSingleWord(word) {
+      if (typeof word !== 'string') return false;
+      const trimmed = word.trim();
+      if (trimmed.length < 2 || trimmed.length > 24) return false;
+      return !/\s/.test(trimmed);
+    }
 
     function buildLargeWordPool(lang) {
       const catMap = BASE_WORDS[lang] || BASE_WORDS.ca;
-      const mods = MODIFIERS[lang] || MODIFIERS.ca;
       const pool = {};
       let total = 0;
 
       Object.keys(catMap).forEach(cat => {
-        const set = new Set(catMap[cat].map(w => w.trim()));
-        // Combinatorial expansion to reach thousands of unique words/concepts across categories
-        for (const base of catMap[cat]) {
-          for (const mod of mods) {
-            const combo = lang === 'en' ? `${mod} ${base}` : `${base} ${mod}`;
-            set.add(combo);
-          }
-        }
+        const set = new Set(catMap[cat].map(w => w.trim()).filter(isSingleWord));
         pool[cat] = Array.from(set);
         total += pool[cat].length;
       });
@@ -758,6 +578,204 @@
     // =========================================================================
     // 4. STATE & PERSISTENCE
     // =========================================================================
+    const I18N = {
+      ca: {
+        appTitle: "Joc de l'Impostor",
+        appSubtitle: 'Deducció social · 1 mòbil o multijugador',
+        navPlay: 'Jugar',
+        navRules: 'Instruccions',
+        heroTitle: "Descobreix qui menteix abans que s'acabi el temps",
+        heroDesc: "Tots reben la mateixa paraula secreta excepte l'impostor. Dóna pistes sense fer-te evident i vota amb el teu grup.",
+        fetchWordsBtn: 'Cercar paraules noves',
+        resetHistoryBtn: 'Reiniciar historial',
+        modeTitle: '1. Mode de joc',
+        modeSingleTitle: '1 mòbil (Passa i juga)',
+        modeSingleDesc: 'Cada jugador mira el seu rol en privat i passa el dispositiu.',
+        modeMultiTitle: 'Cada jugador amb el seu mòbil',
+        modeMultiDesc: 'Crea una sala amb codi/enllaç compartible o prova múltiples pestanyes.',
+        roomCodeLabel: 'Codi de sala',
+        copyLinkBtn: 'Copiar enllaç',
+        joinRoomBtn: 'Unir-se',
+        selectYourSlot: 'Tria el teu jugador en aquest dispositiu:',
+        multiSyncNote: "Nota tècnica: la sincronització en temps real funciona entre pestanyes del mateix navegador (BroadcastChannel) i mitjançant enllaç/codi codificat per compartir entre mòbils.",
+        impostorsLabel: "2. Nombre d'impostors",
+        impRandom: 'Aleatori (1-2)',
+        categoryLabel: '3. Categoria',
+        timerLabel: 'Temps de debat',
+        playersTitle: 'Jugadors',
+        addPlayer: '+ Afegir',
+        startGameBtn: 'Començar partida',
+        turnOf: 'És el torn de',
+        holdToRevealDesc: "Assegura't que ningú mira la pantalla i prem el botó per revelar el teu rol.",
+        showRoleBtn: 'Mostrar rol i paraula',
+        nextPlayerBtn: 'Amagar i passar',
+        backToSetup: 'Tornar a la configuració',
+        debatePhase: 'Fase de debat',
+        debateTitle: "Qui és l'impostor?",
+        categoryPrefix: 'Categoria:',
+        impostorsPrefix: 'Impostors en joc:',
+        timeLeft: 'Temps restant',
+        pauseBtn: 'Pausa',
+        resumeBtn: 'Reprendre',
+        voteTitle: 'Votació del grup (tria els sospitosos)',
+        revealImpostorsBtn: 'Revelar impostors i paraula',
+        newRoundBtn: 'Nova ronda',
+        resultsTitle: 'Resultat de la ronda',
+        theImpostorsAre: 'Els impostors eren',
+        secretWordWas: 'La paraula secreta era',
+        rulesTitle: "Instruccions del Joc de l'Impostor",
+        rulesSubtitle: 'Tot el que cal saber per jugar amb 1 mòbil o cadascú amb el seu.',
+        rulesOnePhoneTitle: 'Com jugar amb 1 mòbil (Passa i juga)',
+        rulesOnePhone1: "Afegiu els noms dels jugadors i trieu el nombre d'impostors (1, 2 o aleatori).",
+        rulesOnePhone2: 'Premeu Començar partida.',
+        rulesOnePhone3: 'El primer jugador mira el seu rol en privat i prem Amagar i passar.',
+        rulesOnePhone4: 'Quan tots hagin vist el seu rol, comença el debat i la votació.',
+        rulesMultiPhoneTitle: 'Com jugar cadascú amb el seu mòbil',
+        rulesMultiPhone1: 'Seleccioneu el mode Cada jugador amb el seu mòbil.',
+        rulesMultiPhone2: "Copieu l'enllaç de la sala o compartiu el codi amb el grup.",
+        rulesMultiPhone3: 'Cada jugador selecciona el seu nom/slot al seu dispositiu.',
+        rulesMultiPhone4: 'En iniciar la partida, cadascú veu el seu rol sense passar el mòbil.',
+        rulesWordsTitle: 'Base de dades i reposició automàtica',
+        rulesWordsDesc: "L'aplicació incorpora milers de paraules guardades localment per evitar repeticions. Quan s'esgoten o es repeteixen totes les paraules del pool, el sistema consulta APIs públiques d'internet (Wikipedia / Datamuse) per afegir paraules noves automàticament.",
+        roleImpostor: 'IMPOSTOR/A',
+        roleCivilian: 'JUGADOR/A',
+        hintImpostor: 'No saps la paraula secreta. Escolta les pistes i dissimula!',
+        hintCivilian: 'Dóna una pista subtil sense dir la paraula exacta.',
+        minPlayersErr: 'Calen almenys 3 jugadors per començar.',
+        twoImpErr: 'Per a 2 impostors calen almenys 5 jugadors.'
+      },
+      es: {
+        appTitle: 'Juego del Impostor',
+        appSubtitle: 'Deducción social · 1 móvil o multijugador',
+        navPlay: 'Jugar',
+        navRules: 'Instrucciones',
+        heroTitle: 'Descubre quién miente antes de que acabe el tiempo',
+        heroDesc: 'Todos reciben la misma palabra secreta excepto el impostor. Da pistas sin delatarte y vota con tu grupo.',
+        fetchWordsBtn: 'Buscar palabras nuevas',
+        resetHistoryBtn: 'Reiniciar historial',
+        modeTitle: '1. Modo de juego',
+        modeSingleTitle: '1 móvil (Pasa y juega)',
+        modeSingleDesc: 'Cada jugador mira su rol en privado y pasa el dispositivo.',
+        modeMultiTitle: 'Cada jugador con su móvil',
+        modeMultiDesc: 'Crea una sala con código/enlace compartible o prueba múltiples pestañas.',
+        roomCodeLabel: 'Código de sala',
+        copyLinkBtn: 'Copiar enlace',
+        joinRoomBtn: 'Unirse',
+        selectYourSlot: 'Elige tu jugador en este dispositivo:',
+        multiSyncNote: 'Nota técnica: la sincronización en tiempo real funciona entre pestañas del mismo navegador (BroadcastChannel) y mediante enlace/código codificado para compartir entre móviles.',
+        impostorsLabel: '2. Número de impostores',
+        impRandom: 'Aleatorio (1-2)',
+        categoryLabel: '3. Categoría',
+        timerLabel: 'Tiempo de debate',
+        playersTitle: 'Jugadores',
+        addPlayer: '+ Añadir',
+        startGameBtn: 'Empezar partida',
+        turnOf: 'Es el turno de',
+        holdToRevealDesc: 'Asegúrate de que nadie mire la pantalla y pulsa el botón para revelar tu rol.',
+        showRoleBtn: 'Mostrar rol y palabra',
+        nextPlayerBtn: 'Ocultar y pasar',
+        backToSetup: 'Volver a la configuración',
+        debatePhase: 'Fase de debate',
+        debateTitle: '¿Quién es el impostor?',
+        categoryPrefix: 'Categoría:',
+        impostorsPrefix: 'Impostores en juego:',
+        timeLeft: 'Tiempo restante',
+        pauseBtn: 'Pausa',
+        resumeBtn: 'Reanudar',
+        voteTitle: 'Votación del grupo (elige sospechosos)',
+        revealImpostorsBtn: 'Revelar impostores y palabra',
+        newRoundBtn: 'Nueva ronda',
+        resultsTitle: 'Resultado de la ronda',
+        theImpostorsAre: 'Los impostores eran',
+        secretWordWas: 'La palabra secreta era',
+        rulesTitle: 'Instrucciones del Juego del Impostor',
+        rulesSubtitle: 'Todo lo necesario para jugar con 1 móvil o cada uno con el suyo.',
+        rulesOnePhoneTitle: 'Cómo jugar con 1 móvil (Pasa y juega)',
+        rulesOnePhone1: 'Añade los nombres de los jugadores y elige el número de impostores (1, 2 o aleatorio).',
+        rulesOnePhone2: 'Pulsa Empezar partida.',
+        rulesOnePhone3: 'El primer jugador mira su rol en privado y pulsa Ocultar y pasar.',
+        rulesOnePhone4: 'Cuando todos hayan visto su rol, empieza el debate y la votación.',
+        rulesMultiPhoneTitle: 'Cómo jugar cada uno con su móvil',
+        rulesMultiPhone1: 'Selecciona el modo Cada jugador con su móvil.',
+        rulesMultiPhone2: 'Copia el enlace de la sala o comparte el código con el grupo.',
+        rulesMultiPhone3: 'Cada jugador selecciona su nombre/slot en su dispositivo.',
+        rulesMultiPhone4: 'Al iniciar la partida, cada uno ve su rol sin pasar el móvil.',
+        rulesWordsTitle: 'Base de datos y reposición automática',
+        rulesWordsDesc: 'La aplicación incorpora miles de palabras guardadas localmente para evitar repeticiones. Cuando se agotan o se repiten, consulta APIs públicas de internet (Wikipedia / Datamuse) para añadir palabras nuevas.',
+        roleImpostor: 'IMPOSTOR/A',
+        roleCivilian: 'JUGADOR/A',
+        hintImpostor: 'No sabes la palabra secreta. ¡Escucha las pistas y disimula!',
+        hintCivilian: 'Da una pista sutil sin decir la palabra exacta.',
+        minPlayersErr: 'Hacen falta al menos 3 jugadores para empezar.',
+        twoImpErr: 'Para 2 impostores hacen falta al menos 5 jugadores.'
+      },
+      en: {
+        appTitle: 'Impostor Game',
+        appSubtitle: 'Social deduction · 1 phone or multiplayer',
+        navPlay: 'Play',
+        navRules: 'Instructions',
+        heroTitle: 'Find out who is lying before time runs out',
+        heroDesc: 'Everyone gets the same secret word except the impostor. Give subtle clues and vote with your group.',
+        fetchWordsBtn: 'Fetch new words',
+        resetHistoryBtn: 'Reset history',
+        modeTitle: '1. Game mode',
+        modeSingleTitle: '1 phone (Pass & play)',
+        modeSingleDesc: 'Each player checks their role privately and passes the device.',
+        modeMultiTitle: 'Everyone on their own phone',
+        modeMultiDesc: 'Create a room with a shareable code/link or test multiple tabs.',
+        roomCodeLabel: 'Room code',
+        copyLinkBtn: 'Copy link',
+        joinRoomBtn: 'Join',
+        selectYourSlot: 'Choose your player on this device:',
+        multiSyncNote: 'Technical note: real-time sync works across tabs in the same browser (BroadcastChannel) and via encoded room links/codes.',
+        impostorsLabel: '2. Number of impostors',
+        impRandom: 'Random (1-2)',
+        categoryLabel: '3. Category',
+        timerLabel: 'Debate timer',
+        playersTitle: 'Players',
+        addPlayer: '+ Add',
+        startGameBtn: 'Start game',
+        turnOf: "It's the turn of",
+        holdToRevealDesc: 'Make sure no one is looking and tap the button to reveal your role.',
+        showRoleBtn: 'Show role & word',
+        nextPlayerBtn: 'Hide & pass',
+        backToSetup: 'Back to setup',
+        debatePhase: 'Debate phase',
+        debateTitle: 'Who is the impostor?',
+        categoryPrefix: 'Category:',
+        impostorsPrefix: 'Impostors in play:',
+        timeLeft: 'Time left',
+        pauseBtn: 'Pause',
+        resumeBtn: 'Resume',
+        voteTitle: 'Group vote (select suspects)',
+        revealImpostorsBtn: 'Reveal impostors & word',
+        newRoundBtn: 'New round',
+        resultsTitle: 'Round result',
+        theImpostorsAre: 'The impostors were',
+        secretWordWas: 'The secret word was',
+        rulesTitle: 'Impostor Game Instructions',
+        rulesSubtitle: 'Everything you need to play with 1 phone or everyone on their own.',
+        rulesOnePhoneTitle: 'How to play with 1 phone (Pass & play)',
+        rulesOnePhone1: 'Add player names and choose the impostor count (1, 2, or random).',
+        rulesOnePhone2: 'Tap Start game.',
+        rulesOnePhone3: 'The first player checks their role privately and taps Hide & pass.',
+        rulesOnePhone4: 'Once everyone has seen their role, start the debate and vote.',
+        rulesMultiPhoneTitle: 'How to play everyone on their own phone',
+        rulesMultiPhone1: 'Select Everyone on their own phone mode.',
+        rulesMultiPhone2: 'Copy the room link or share the code with your group.',
+        rulesMultiPhone3: 'Each player selects their name/slot on their device.',
+        rulesMultiPhone4: 'When the game starts, everyone sees their role without passing the phone.',
+        rulesWordsTitle: 'Word database & auto-replenishment',
+        rulesWordsDesc: 'The app stores words locally to avoid repeats. When words run out or repeat, it queries public internet APIs (Wikipedia / Datamuse) to fetch new words.',
+        roleImpostor: 'IMPOSTOR',
+        roleCivilian: 'PLAYER',
+        hintImpostor: 'You do not know the secret word. Listen to clues and blend in!',
+        hintCivilian: 'Give a subtle clue without saying the exact word.',
+        minPlayersErr: 'At least 3 players are required to start.',
+        twoImpErr: 'At least 5 players are required for 2 impostors.'
+      }
+    };
+
     const STORAGE_KEY = 'impostor_app_state_v1';
     const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('impostor_room_sync') : null;
 
@@ -863,7 +881,7 @@
 
     function getCategoryPool(lang, category) {
       const { pool } = buildLargeWordPool(lang);
-      const extras = (state.extraWords[lang] || []);
+      const extras = (state.extraWords[lang] || []).filter(isSingleWord);
       if (category === 'all') {
         const all = Object.values(pool).flat();
         return [...new Set([...all, ...extras])];
@@ -893,7 +911,7 @@
           const data = await wikiRes.json();
           if (data && data.title) {
             const clean = data.title.replace(/\(.*?\)/g, '').trim();
-            if (clean.length > 2 && clean.length < 36) fetched.push(clean);
+            if (isSingleWord(clean)) fetched.push(clean);
           }
         }
       } catch (e) {
@@ -906,7 +924,7 @@
         if (dmRes.ok) {
           const arr = await dmRes.json();
           arr.forEach(item => {
-            if (item.word && item.word.length > 3 && !item.word.includes(' ')) {
+            if (item.word && isSingleWord(item.word)) {
               fetched.push(item.word.charAt(0).toUpperCase() + item.word.slice(1));
             }
           });
@@ -984,8 +1002,8 @@
         row.innerHTML = `
           <span class="w-6 text-xs font-mono text-slate-400">${idx + 1}.</span>
           <input type="text" value="${name.replace(/"/g, '&quot;')}" data-idx="${idx}"
-            class="player-name-input flex-1 rounded-xl border border-blue-500/25 bg-navy-950/80 px-3 py-2 text-sm text-white focus:border-blue-400 focus:outline-none" />
-          ${state.players.length > 3 ? `<button type="button" data-remove="${idx}" class="remove-player-btn rounded-xl border border-rose-500/30 bg-rose-950/40 px-2.5 py-2 text-xs font-bold text-rose-300 hover:bg-rose-900/50">✕</button>` : ''}
+            class="player-name-input flex-1 min-w-0 rounded-xl border border-blue-500/25 bg-navy-950/80 px-3 py-2 text-base sm:text-sm text-white focus:border-blue-400 focus:outline-none" />
+          ${state.players.length > 3 ? `<button type="button" data-remove="${idx}" class="remove-player-btn rounded-xl border border-rose-500/30 bg-rose-950/40 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-900/50 shrink-0">✕</button>` : ''}
         `;
         list.appendChild(row);
       });
@@ -1131,19 +1149,27 @@
       }
 
       const nextBtn = document.getElementById('next-player-btn');
-      if (state.mode === 'multi') {
-        nextBtn.textContent = t('debatePhase');
-      } else {
-        nextBtn.textContent = state.revealIndex < state.round.players.length - 1
-          ? t('nextPlayerBtn')
-          : t('debatePhase');
-      }
+      const toggleBtn = document.getElementById('toggle-secret-btn');
+      const isDebateStep = state.mode === 'multi' || state.revealIndex >= state.round.players.length - 1;
+      const label = isDebateStep ? t('debatePhase') : t('nextPlayerBtn');
+      const iconSvg = isDebateStep
+        ? `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`
+        : `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/><path d="M13 17l5-5-5-5"/><path d="M18 12H9"/></svg>`;
+      const showIconSvg = `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+
+      // Excloents: si el rol està ocult només es mostra "Mostrar rol i paraula"; si està visible només "Amagar i passar"
+      toggleBtn.classList.toggle('hidden', state.secretVisible);
+      toggleBtn.innerHTML = `${showIconSvg}<span>${t('showRoleBtn')}</span>`;
+
+      nextBtn.classList.toggle('hidden', !state.secretVisible);
+      nextBtn.className = `${state.secretVisible ? 'flex-1 flex' : 'hidden'} items-center justify-center gap-2 rounded-2xl border border-blue-400/40 bg-navy-800 py-3.5 px-5 text-sm sm:text-base font-bold text-white hover:bg-navy-700`;
+      nextBtn.innerHTML = `${iconSvg}<span>${label}</span>`;
     }
 
     function enterDebatePhase() {
       if (!state.round) return;
       document.getElementById('debate-category').textContent = state.round.category;
-      document.getElementById('debate-impostor-count').textContent = state.round.impostorIndices.length;
+      document.getElementById('debate-impostor-count').textContent = '?';
 
       const grid = document.getElementById('voting-grid');
       grid.innerHTML = '';
@@ -1201,6 +1227,7 @@
       clearInterval(timerInterval);
       const impNames = state.round.impostorIndices.map(i => state.round.players[i]).join(', ');
       document.getElementById('result-impostors').textContent = impNames;
+      document.getElementById('debate-impostor-count').textContent = state.round.impostorIndices.length;
       document.getElementById('result-word').textContent = state.round.word;
 
       const caught = state.round.impostorIndices.filter(i => state.selectedSuspects.includes(i)).length;
@@ -1347,10 +1374,12 @@
 
       document.getElementById('start-game-btn').addEventListener('click', () => startGame(false));
       document.getElementById('toggle-secret-btn').addEventListener('click', () => {
-        state.secretVisible = !state.secretVisible;
+        if (state.secretVisible) return;
+        state.secretVisible = true;
         renderRevealView();
       });
       document.getElementById('next-player-btn').addEventListener('click', () => {
+        if (!state.secretVisible) return;
         state.secretVisible = false;
         if (state.mode === 'multi' || state.revealIndex >= state.round.players.length - 1) {
           enterDebatePhase();
